@@ -26,7 +26,7 @@ class TastingBooking {
 }
 
 const form = document.querySelector('.booking-form');
-const status = form.querySelector('.booking-form__status');
+const formStatus = form.querySelector('.booking-form__status');
 const submit = form.querySelector('.booking-form__submit');
 
 form.addEventListener('submit', async (event) => {
@@ -35,8 +35,8 @@ form.addEventListener('submit', async (event) => {
   const booking = new TastingBooking(new FormData(form));
   booking.printToConsole();
   submit.disabled = true;
-  status.classList.remove('booking-form__status_error');
-  status.textContent = 'Отправляем заявку…';
+  formStatus.classList.remove('booking-form__status_error');
+  formStatus.textContent = 'Отправляем заявку…';
   try {
     const response = await fetch(form.action, {
       method: 'POST',
@@ -46,11 +46,11 @@ form.addEventListener('submit', async (event) => {
     });
     if (!response.ok) throw new Error('Сервер отклонил заявку');
     const result = await response.json();
-    status.textContent = `Спасибо, ${booking.name}! Заявка № ${result.id} принята.`;
+    formStatus.textContent = `Спасибо, ${booking.name}! Заявка № ${result.id} принята.`;
     form.reset();
   } catch (error) {
-    status.classList.add('booking-form__status_error');
-    status.textContent = 'Не удалось отправить заявку. Проверьте, что сайт запущен через npm start, и повторите попытку. Введённые данные сохранены в форме.';
+    formStatus.classList.add('booking-form__status_error');
+    formStatus.textContent = 'Не удалось отправить заявку. Проверьте, что сайт запущен через npm start, и повторите попытку. Введённые данные сохранены в форме.';
   } finally {
     submit.disabled = false;
   }

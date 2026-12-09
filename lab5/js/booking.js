@@ -26,7 +26,7 @@ class TastingBooking {
 }
 
 const form = document.querySelector('.booking-form');
-const status = form.querySelector('.booking-form__status');
+const formStatus = form.querySelector('.booking-form__status');
 const submit = form.querySelector('.booking-form__submit');
 
 const fields = [...form.querySelectorAll('[name]')];
@@ -50,7 +50,7 @@ function validateField(field) {
 function handleEdit(event) {
   if (fields.includes(event.target)) {
     validateField(event.target);
-    status.textContent = '';
+    formStatus.textContent = '';
   }
 }
 
@@ -63,7 +63,7 @@ form.addEventListener('submit', async (event) => {
   if (submit.disabled) return;
   const invalidFields = fields.filter(field => !validateField(field));
   if (invalidFields.length) {
-    status.textContent = 'Проверьте выделенные поля.';
+    formStatus.textContent = 'Проверьте выделенные поля.';
     invalidFields[0].focus();
     return;
   }
@@ -71,8 +71,8 @@ form.addEventListener('submit', async (event) => {
   booking.printToConsole();
   submit.disabled = true;
   for (const field of fields) field.disabled = true;
-  status.classList.remove('booking-form__status_error');
-  status.textContent = 'Отправляем заявку…';
+  formStatus.classList.remove('booking-form__status_error');
+  formStatus.textContent = 'Отправляем заявку…';
   try {
     const response = await fetch(form.action, {
       method: 'POST',
@@ -83,11 +83,11 @@ form.addEventListener('submit', async (event) => {
     if (!response.ok) throw new Error('Сервер отклонил заявку');
     const result = await response.json();
     if (result.accepted !== true) throw new Error('Нет подтверждения приёма');
-    status.textContent = `Спасибо, ${booking.name}! Заявка отправлена.`;
+    formStatus.textContent = `Спасибо, ${booking.name}! Заявка отправлена.`;
     form.reset();
   } catch (error) {
-    status.classList.add('booking-form__status_error');
-    status.textContent = 'Не удалось отправить заявку. Проверьте, что сайт запущен через npm start, и повторите попытку. Введённые данные сохранены в форме.';
+    formStatus.classList.add('booking-form__status_error');
+    formStatus.textContent = 'Не удалось отправить заявку. Проверьте, что сайт запущен через npm start, и повторите попытку. Введённые данные сохранены в форме.';
   } finally {
     for (const field of fields) field.disabled = false;
     submit.disabled = false;
